@@ -34,19 +34,8 @@ const server = http.createServer((req,res) => {
     send(res,200,data,types[ext] || "application/octet-stream");
   });
 });
+
 server.listen(PORT, () => {
   console.log(`HOODRICH running at http://localhost:${PORT}`);
-  // Run a sync on startup and every 15 minutes only when a permitted API URL is configured.
-  if (process.env.VZP_API_URL) {
-    const runSync = () => {
-      const child = spawn(process.execPath, [path.join(ROOT, "sync.js")], {
-        cwd: ROOT, env: process.env, stdio: "inherit"
-      });
-      child.on("error", err => console.error("Could not start sync:", err.message));
-    };
-    runSync();
-    setInterval(runSync, 15 * 60 * 1000).unref();
-  } else {
-    console.log("VZP sync disabled: configure a permitted VZP_API_URL first.");
-  }
+  console.log("VZP sync disabled.");
 });
