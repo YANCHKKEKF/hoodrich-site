@@ -25,7 +25,7 @@ const server = http.createServer((req,res) => {
   if (url.pathname === "/api/stats") return send(res, 200, JSON.stringify(readStats()));
   if (url.pathname === "/api/health") return send(res, 200, JSON.stringify({ok:true, service:"hoodrich"}));
   let requested = url.pathname === "/" ? "/index.html" : decodeURIComponent(url.pathname);
-  const target = path.resolve(ROOT, "public", "." + requested);
+  const target = path.resolve(ROOT, "." + requested);
   if (!target.startsWith(path.resolve(ROOT, "public") + path.sep)) return send(res,404,"Not found","text/plain");
   fs.readFile(target,(err,data) => {
     if (err) return send(res,404,"Not found","text/plain");
