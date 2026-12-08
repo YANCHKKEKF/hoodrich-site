@@ -5,7 +5,7 @@ const { spawn } = require("node:child_process");
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 3000);
-const DATA_FILE = path.join(ROOT, "data", "stats.json");
+const DATA_FILE = path.join(ROOT, "stats.json");
 
 function readStats() {
   try { return JSON.parse(fs.readFileSync(DATA_FILE, "utf8")); }
